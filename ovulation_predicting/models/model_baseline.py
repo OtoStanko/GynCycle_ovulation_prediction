@@ -4,7 +4,7 @@ from scipy.optimize import curve_fit
 import scipy.signal
 import tensorflow as tf
 
-from ovulation_predicting.supporting_scripts import sin_function
+from ..supporting_scripts import sin_function
 
 
 class NoisySinCurve(tf.keras.Model):

@@ -3,10 +3,11 @@ import numpy as np
 import torch
 import matplotlib.pyplot as plt
 
-from preprocessing_functions import create_dataframe, sample_data, create_KAN_dataset
+from .preprocessing_functions import create_dataframe, sample_data, create_KAN_dataset
+from .paths import DATA_DIR
 
 TRAIN_DATA_SUFFIX = 4
-workDir = os.path.join(os.getcwd(), "../outputDir/")
+workDir = DATA_DIR
 SAMPLING_FREQUENCY = 24
 SAMPLING_FREQUENCY_UNIT = 'H'
 NUM_INITIAL_DAYS_TO_DISCARD = 50

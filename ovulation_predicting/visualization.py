@@ -3,12 +3,12 @@ import scipy.signal
 from matplotlib import pyplot as plt
 from plotly.subplots import make_subplots
 
-from custom_losses import Peak_loss
-from ovulation_predicting.models.models import FeedBack, WideCNN, ClassificationMLP
-from preprocessing_functions import *
+from .custom_losses import Peak_loss
+from .models import FeedBack, WideCnn, ClassificationMLP
+from .preprocessing_functions import *
+from .paths import DATA_DIR, SAVED_MODELS_DIR
 
 TRAIN_DATA_SUFFIX = '1_n'
-workDir = os.path.join(os.getcwd(), "../outputDir/")
 SAMPLING_FREQUENCY = 24
 SAMPLING_FREQUENCY_UNIT = 'H'
 NUM_INITIAL_DAYS_TO_DISCARD = 50
@@ -18,7 +18,7 @@ OUTPUT_LENGTH = 35
 hormone = 'LH'
 
 
-combined_df = create_dataframe(workDir, features, 'Time', TRAIN_DATA_SUFFIX)
+combined_df = create_dataframe(DATA_DIR, features, 'Time', TRAIN_DATA_SUFFIX)
 combined_df['Time'] = combined_df['Time'] * 24
 filtered_df = combined_df[combined_df['Time'] > NUM_INITIAL_DAYS_TO_DISCARD * 24]
 filtered_df.set_index('Time', inplace=True)
@@ -33,13 +33,12 @@ train_df, norm_properties = normalize_df(train_df, method='minmax', values={feat
 val_df, _ = normalize_df(val_df, method='own', values=norm_properties)
 test_df, _ = normalize_df(test_df, method='own', values=norm_properties)
 
-save_models_dir = os.path.join(os.getcwd(), "../saved_models/")
 saved_models_names = [] # ['feed_back_RUN0_IN35', 'minPeakDist_24_RUN0_IN35', 'wide_cnn_RUN0_IN35']
-saved_models_paths = [os.path.join(save_models_dir, model_name) for model_name in saved_models_names]
+saved_models_paths = [SAVED_MODELS_DIR / model_name for model_name in saved_models_names]
 list_of_models = []
 for model_name in saved_models_paths:
     model = tf.keras.models.load_model(model_name,
-            custom_objects={'FeedBack': FeedBack, 'WideCNN': WideCNN,
+            custom_objects={'FeedBack': FeedBack, 'WideCnn': WideCnn,
                             'ClassificationMLP': ClassificationMLP, 'Peak_loss': Peak_loss})
     list_of_models.append(model)
 

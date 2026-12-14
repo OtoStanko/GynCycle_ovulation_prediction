@@ -2,7 +2,7 @@ import plotly.graph_objs as go
 import scipy.signal
 from plotly.subplots import make_subplots
 
-from preprocessing_functions import *
+from .preprocessing_functions import *
 
 
 DEFAULT_PLOTLY_COLORS=[(31, 119, 180), (255, 127, 14),

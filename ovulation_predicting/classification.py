@@ -3,7 +3,8 @@ import tensorflow as tf
 from matplotlib import pyplot as plt
 from scipy.signal import savgol_filter
 
-from preprocessing_functions import *
+from .preprocessing_functions import *
+from .paths import DATA_DIR
 
 def plot_dataset(dataset_to_plot, labels_to_plot):
     for i in range(len(dataset_to_plot)):
@@ -20,7 +21,7 @@ TRAIN_DATA_SUFFIX = 'of_4'
 TEST_DATA_SUFFIX = 'of_1'
 
 # Set the parameters
-workDir = os.path.join(os.getcwd(), "../outputDir/")
+workDir = DATA_DIR
 SAMPLING_FREQUENCY = 24
 SAMPLING_FREQUENCY_UNIT = 'H'
 NUM_INITIAL_DAYS_TO_DISCARD = 50

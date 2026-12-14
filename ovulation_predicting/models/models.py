@@ -4,8 +4,8 @@ import tensorflow as tf
 import IPython
 import IPython.display
 
-from ovulation_predicting.preprocessing_functions import create_classification_dataset
-from ovulation_predicting.windowGenerator import WindowGenerator
+from ..preprocessing_functions import create_classification_dataset
+from ..windowGenerator import WindowGenerator
 
 from .model_attention import Attention
 from .model_classification import ClassificationMLP

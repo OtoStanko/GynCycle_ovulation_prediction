@@ -7,7 +7,7 @@ import scipy.signal
 from scipy.stats import chisquare, laplace, norm
 import tensorflow as tf
 
-import supporting_scripts as sp
+from . import supporting_scripts as sp
 
 
 class ModelComparator:
